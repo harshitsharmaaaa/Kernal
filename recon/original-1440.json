@@ -1,0 +1,1135 @@
+{
+  "info": {
+    "title": "… unkernel",
+    "htmlAttrs": [
+      "lang=en",
+      "data-theme=dark",
+      "data-term-theme=dark",
+      "data-term-glass=on",
+      "data-wallpaper=light",
+      "data-wallpaper-kind=photo",
+      "style=--wallpaper-luma: 0.5;"
+    ],
+    "bodyText": "con\nunkernel · Linux on WebAssembly                                                                                            \n                                                                                                                           \n[  OK  ] Checked browser features (41 ms)                                                                                  \n[  OK  ] Downloaded unkernel-smp.wasm, 4.2 MiB (1.47 s)                                                                    \n[  OK  ] Compiled the kernel (60 ms)                                                                                       \n[  OK  ] Found the base initramfs (1.5 MiB)                                                                                \n[  OK  ] Allocated 2048 MiB of memory (1.42 s)                                                                             \n[  OK  ] Attached the Debian image (74.2 MiB, streamed)                                                                    \n[  OK  ] Attached the data disk /dev/wdb (new) (7.52 s)                                                                    \n[ .... ] Starting Linux erofs (device wda): mounted with root inode @ nid 128.                                             \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                    ",
+    "appState": {
+      "state": "booting"
+    },
+    "stateClasses": "fixed inset-x-0 top-0 flex h-dvh flex-col  ",
+    "styles": {
+      "app": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900
+        },
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(237, 237, 237)",
+        "font": "\"Geist Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "14px",
+        "border": "0px solid rgb(237, 237, 237)",
+        "radius": "0px",
+        "opacity": "1",
+        "z": "auto"
+      },
+      "desktop": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 840
+        },
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(237, 237, 237)",
+        "font": "\"Geist Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "14px",
+        "border": "0px solid rgb(237, 237, 237)",
+        "radius": "0px",
+        "opacity": "1",
+        "z": "auto"
+      },
+      "workspace": {
+        "rect": {
+          "x": 0,
+          "y": 30,
+          "w": 1440,
+          "h": 810
+        },
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(237, 237, 237)",
+        "font": "\"Geist Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "14px",
+        "border": "0px solid rgb(237, 237, 237)",
+        "radius": "0px",
+        "opacity": "1",
+        "z": "auto"
+      },
+      "win": {
+        "rect": {
+          "x": 187,
+          "y": 84,
+          "w": 1066,
+          "h": 702
+        },
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(237, 237, 237)",
+        "font": "\"Geist Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "14px",
+        "border": "1px solid rgb(54, 54, 54)",
+        "radius": "10px",
+        "opacity": "1",
+        "z": "2"
+      },
+      "wmTitle": {
+        "rect": {
+          "x": 188,
+          "y": 85,
+          "w": 1064,
+          "h": 34
+        },
+        "bg": "rgb(22, 22, 22)",
+        "color": "rgb(237, 237, 237)",
+        "font": "\"Geist Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "14px",
+        "border": "",
+        "radius": "9px 9px 0px 0px",
+        "opacity": "1",
+        "z": "auto"
+      },
+      "wmBody": {
+        "rect": {
+          "x": 188,
+          "y": 119,
+          "w": 1064,
+          "h": 666
+        },
+        "bg": "rgba(8, 8, 8, 0.6)",
+        "color": "rgb(237, 237, 237)",
+        "font": "\"Geist Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "14px",
+        "border": "0px solid rgb(237, 237, 237)",
+        "radius": "0px 0px 9px 9px",
+        "opacity": "1",
+        "z": "auto"
+      },
+      "dock": {
+        "rect": {
+          "x": 0,
+          "y": 840,
+          "w": 1440,
+          "h": 60
+        },
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(237, 237, 237)",
+        "font": "\"Geist Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "12px",
+        "border": "0px solid rgb(237, 237, 237)",
+        "radius": "0px",
+        "opacity": "1",
+        "z": "auto"
+      },
+      "topbar": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 30
+        },
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(17, 17, 17)",
+        "font": "\"Geist Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "13px",
+        "border": "0px solid rgb(17, 17, 17)",
+        "radius": "0px",
+        "opacity": "1",
+        "z": "21"
+      },
+      "dockPill": {
+        "rect": {
+          "x": 627,
+          "y": 842.5,
+          "w": 186,
+          "h": 55
+        },
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(237, 237, 237)",
+        "font": "\"Geist Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Helvetica Neue\", Arial, sans-serif",
+        "fontSize": "12px",
+        "border": "0px solid rgb(237, 237, 237)",
+        "radius": "17px",
+        "opacity": "1",
+        "z": "auto"
+      }
+    },
+    "buttons": [
+      {
+        "text": "",
+        "title": "Show resources",
+        "aria": "Show resources",
+        "cls": "mr-2 flex size-6 flex-none items-center justify-center self-end rounded-full text-faint transition-colors hover:bg-white/15 hover:text-fg focus-visible:text-fg focus-visible:ring-1 focus-visible:ring-white/50 focus-visible:outline-none pointer-coarse:size-(--hit)",
+        "data": {},
+        "rect": {
+          "x": 1412,
+          "y": 34,
+          "w": 21,
+          "h": 21
+        }
+      },
+      {
+        "text": "con",
+        "title": "The console, terminal 0 (Ctrl-A 0)",
+        "aria": null,
+        "cls": "relative flex h-full min-w-0 items-center gap-1.5 truncate font-mono text-[12px] pointer-coarse:min-w-11 pointer-coarse:text-[13px] px-2.5",
+        "data": {},
+        "rect": {
+          "x": 219,
+          "y": 89,
+          "w": 39,
+          "h": 26
+        }
+      },
+      {
+        "text": "",
+        "title": "New terminal tab (Ctrl-A n); right click or hold: new window (Ctrl-A N)",
+        "aria": "New terminal tab (Ctrl-A n); right click or hold: new window (Ctrl-A N)",
+        "cls": "grid w-7 flex-none place-items-center rounded-md text-faint transition-colors [-webkit-touch-callout:none] hover:bg-ink/8 hover:text-fg pointer-coarse:w-10",
+        "data": {
+          "off": "true"
+        },
+        "rect": {
+          "x": 259,
+          "y": 89,
+          "w": 25,
+          "h": 26
+        }
+      },
+      {
+        "text": "",
+        "title": "Minimize",
+        "aria": "Minimize",
+        "cls": "wm-btn grid h-full place-items-center rounded-md text-faint transition-colors hover:text-fg hover:bg-ink/8",
+        "data": {},
+        "rect": {
+          "x": 1187,
+          "y": 89,
+          "w": 30,
+          "h": 26
+        }
+      },
+      {
+        "text": "",
+        "title": "Maximize",
+        "aria": "Maximize",
+        "cls": "wm-btn grid h-full place-items-center rounded-md text-faint transition-colors hover:text-fg hover:bg-ink/8",
+        "data": {},
+        "rect": {
+          "x": 1219,
+          "y": 89,
+          "w": 30,
+          "h": 26
+        }
+      },
+      {
+        "text": "Esc",
+        "title": "",
+        "aria": null,
+        "cls": "h-9.5 min-w-9 flex-[1_0_auto] touch-manipulation border border-line bg-surface px-2 text-fg active:bg-hover aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg text-[12.5px] font-medium",
+        "data": {
+          "key": "esc"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Tab",
+        "title": "",
+        "aria": null,
+        "cls": "h-9.5 min-w-9 flex-[1_0_auto] touch-manipulation border border-line bg-surface px-2 text-fg active:bg-hover aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg text-[12.5px] font-medium",
+        "data": {
+          "key": "tab"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Ctrl",
+        "title": "",
+        "aria": null,
+        "cls": "h-9.5 min-w-9 flex-[1_0_auto] touch-manipulation border border-line bg-surface px-2 text-fg active:bg-hover aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg text-[12.5px] font-medium",
+        "data": {
+          "key": "ctrl"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "^C",
+        "title": "Ctrl-C",
+        "aria": null,
+        "cls": "h-9.5 min-w-9 flex-[1_0_auto] touch-manipulation border border-line bg-surface px-2 text-fg active:bg-hover aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg text-[12.5px] font-medium",
+        "data": {
+          "key": "^c"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "^A",
+        "title": "Ctrl-A: the page's shortcuts",
+        "aria": null,
+        "cls": "h-9.5 min-w-9 flex-[1_0_auto] touch-manipulation border border-line bg-surface px-2 text-fg active:bg-hover aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg text-[12.5px] font-medium",
+        "data": {
+          "key": "prefix"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "←",
+        "title": "",
+        "aria": "Left",
+        "cls": "h-9.5 min-w-9 flex-[1_0_auto] touch-manipulation border border-line bg-surface px-2 text-fg active:bg-hover aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg font-mono text-[16px]",
+        "data": {
+          "key": "left"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "↑",
+        "title": "",
+        "aria": "Up",
+        "cls": "h-9.5 min-w-9 flex-[1_0_auto] touch-manipulation border border-line bg-surface px-2 text-fg active:bg-hover aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg font-mono text-[16px]",
+        "data": {
+          "key": "up"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "↓",
+        "title": "",
+        "aria": "Down",
+        "cls": "h-9.5 min-w-9 flex-[1_0_auto] touch-manipulation border border-line bg-surface px-2 text-fg active:bg-hover aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg font-mono text-[16px]",
+        "data": {
+          "key": "down"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "→",
+        "title": "",
+        "aria": "Right",
+        "cls": "h-9.5 min-w-9 flex-[1_0_auto] touch-manipulation border border-line bg-surface px-2 text-fg active:bg-hover aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg font-mono text-[16px]",
+        "data": {
+          "key": "right"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "|",
+        "title": "",
+        "aria": null,
+        "cls": "h-9.5 min-w-9 flex-[1_0_auto] touch-manipulation border border-line bg-surface px-2 text-fg active:bg-hover aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg font-mono text-[16px]",
+        "data": {
+          "key": "|"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "/",
+        "title": "",
+        "aria": null,
+        "cls": "h-9.5 min-w-9 flex-[1_0_auto] touch-manipulation border border-line bg-surface px-2 text-fg active:bg-hover aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg font-mono text-[16px]",
+        "data": {
+          "key": "/"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "-",
+        "title": "",
+        "aria": null,
+        "cls": "h-9.5 min-w-9 flex-[1_0_auto] touch-manipulation border border-line bg-surface px-2 text-fg active:bg-hover aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg font-mono text-[16px]",
+        "data": {
+          "key": "-"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "~",
+        "title": "",
+        "aria": null,
+        "cls": "h-9.5 min-w-9 flex-[1_0_auto] touch-manipulation border border-line bg-surface px-2 text-fg active:bg-hover aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg font-mono text-[16px]",
+        "data": {
+          "key": "~"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Paste",
+        "title": "",
+        "aria": null,
+        "cls": "h-9.5 min-w-9 flex-[1_0_auto] touch-manipulation border border-line bg-surface px-2 text-fg active:bg-hover aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg text-[12.5px] font-medium",
+        "data": {
+          "key": "paste"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "",
+        "title": "",
+        "aria": "unkernel: Apps",
+        "cls": "dock-tile group relative flex-none",
+        "data": {
+          "label": "Apps",
+          "labelNote": "Ctrl-Shift-O",
+          "off": "true"
+        },
+        "rect": {
+          "x": 634,
+          "y": 850,
+          "w": 40,
+          "h": 47
+        }
+      },
+      {
+        "text": "",
+        "title": "",
+        "aria": "Terminal",
+        "cls": "dock-tile group relative flex-none",
+        "data": {
+          "label": "Terminal",
+          "win": "terminal-1"
+        },
+        "rect": {
+          "x": 678,
+          "y": 850,
+          "w": 40,
+          "h": 47
+        }
+      },
+      {
+        "text": "",
+        "title": "",
+        "aria": "Settings",
+        "cls": "dock-tile group relative flex-none",
+        "data": {
+          "label": "Settings",
+          "labelNote": "^A ,"
+        },
+        "rect": {
+          "x": 722,
+          "y": 850,
+          "w": 40,
+          "h": 47
+        }
+      },
+      {
+        "text": "",
+        "title": "",
+        "aria": "Docs",
+        "cls": "dock-tile group relative flex-none",
+        "data": {
+          "label": "Docs"
+        },
+        "rect": {
+          "x": 766,
+          "y": 850,
+          "w": 40,
+          "h": 47
+        }
+      },
+      {
+        "text": "Starting Debian…",
+        "title": "Starting Debian… (90 %)\n(System, Overview)",
+        "aria": "Starting Debian… 90 %: show the boot stages",
+        "cls": "tb-btn tb-boot-btn",
+        "data": {},
+        "rect": {
+          "x": 6,
+          "y": 3,
+          "w": 137,
+          "h": 24
+        }
+      },
+      {
+        "text": "",
+        "title": "CPU: not sampled (booting)",
+        "aria": "CPU: not sampled (booting)",
+        "cls": "tb-btn tb-meter   ",
+        "data": {
+          "pop": "",
+          "applet": "cpu"
+        },
+        "rect": {
+          "x": 1122,
+          "y": 3,
+          "w": 34,
+          "h": 24
+        }
+      },
+      {
+        "text": "",
+        "title": "Memory: not sampled (booting) (kernel memory 2048 MiB)",
+        "aria": "Memory: not sampled (booting) (kernel memory 2048 MiB)",
+        "cls": "tb-btn tb-meter   ",
+        "data": {
+          "pop": "",
+          "applet": "mem"
+        },
+        "rect": {
+          "x": 1158,
+          "y": 3,
+          "w": 34,
+          "h": 24
+        }
+      },
+      {
+        "text": "",
+        "title": "Data disk (/data): 4M of 4G (0%) in use, saved in this browser; counts blocks ever written, df in the guest is exact",
+        "aria": "Data disk (/data): 4M of 4G (0%) in use, saved in this browser; counts blocks ever written, df in the guest is exact",
+        "cls": "tb-btn tb-meter tb-wide  ",
+        "data": {
+          "pop": "",
+          "applet": "disk"
+        },
+        "rect": {
+          "x": 1194,
+          "y": 3,
+          "w": 34,
+          "h": 24
+        }
+      },
+      {
+        "text": "",
+        "title": "Network: on; not sampled (booting)",
+        "aria": "Network: on; not sampled (booting)",
+        "cls": "tb-btn tb-meter tb-wide  ",
+        "data": {
+          "pop": "",
+          "applet": "net"
+        },
+        "rect": {
+          "x": 1230,
+          "y": 3,
+          "w": 36,
+          "h": 24
+        }
+      },
+      {
+        "text": "",
+        "title": "Display: auto (dark) theme",
+        "aria": "Display: auto (dark) theme",
+        "cls": "tb-btn  tb-wide  ",
+        "data": {
+          "pop": "",
+          "applet": "display"
+        },
+        "rect": {
+          "x": 1268,
+          "y": 3,
+          "w": 26,
+          "h": 24
+        }
+      },
+      {
+        "text": "",
+        "title": "Sound: idle",
+        "aria": "Sound: idle",
+        "cls": "tb-btn  tb-wide  ",
+        "data": {
+          "pop": "",
+          "applet": "media"
+        },
+        "rect": {
+          "x": 1296,
+          "y": 3,
+          "w": 26,
+          "h": 24
+        }
+      },
+      {
+        "text": "",
+        "title": "Bluetooth: on",
+        "aria": "Bluetooth: on",
+        "cls": "tb-btn  tb-wide  ",
+        "data": {
+          "pop": "",
+          "applet": "bt"
+        },
+        "rect": {
+          "x": 1324,
+          "y": 3,
+          "w": 26,
+          "h": 24
+        }
+      },
+      {
+        "text": "",
+        "title": "Serial ports: no device connected",
+        "aria": "Serial ports: no device connected",
+        "cls": "tb-btn  tb-wide tb-off ",
+        "data": {
+          "pop": "",
+          "applet": "serial"
+        },
+        "rect": {
+          "x": 1352,
+          "y": 3,
+          "w": 26,
+          "h": 24
+        }
+      },
+      {
+        "text": "",
+        "title": "USB devices: none connected",
+        "aria": "USB devices: none connected",
+        "cls": "tb-btn  tb-wide tb-off ",
+        "data": {
+          "pop": "",
+          "applet": "usb"
+        },
+        "rect": {
+          "x": 1380,
+          "y": 3,
+          "w": 26,
+          "h": 24
+        }
+      },
+      {
+        "text": "Booting",
+        "title": "Control Center: Booting",
+        "aria": "Control Center: Booting",
+        "cls": "tb-btn ",
+        "data": {
+          "pop": ""
+        },
+        "rect": {
+          "x": 1408,
+          "y": 3,
+          "w": 26,
+          "h": 24
+        }
+      },
+      {
+        "text": "Machine",
+        "title": "",
+        "aria": null,
+        "cls": "flex h-8 flex-none items-center gap-2 rounded-full border border-line px-3 text-[13px] text-muted transition-colors hover:text-fg aria-selected:border-fg aria-selected:bg-fg aria-selected:text-bg pointer-coarse:h-10",
+        "data": {
+          "tab": "boot"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Distro",
+        "title": "",
+        "aria": null,
+        "cls": "flex h-8 flex-none items-center gap-2 rounded-full border border-line px-3 text-[13px] text-muted transition-colors hover:text-fg aria-selected:border-fg aria-selected:bg-fg aria-selected:text-bg pointer-coarse:h-10",
+        "data": {
+          "tab": "distro"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Storage",
+        "title": "",
+        "aria": null,
+        "cls": "flex h-8 flex-none items-center gap-2 rounded-full border border-line px-3 text-[13px] text-muted transition-colors hover:text-fg aria-selected:border-fg aria-selected:bg-fg aria-selected:text-bg pointer-coarse:h-10",
+        "data": {
+          "tab": "storage"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Network",
+        "title": "",
+        "aria": null,
+        "cls": "flex h-8 flex-none items-center gap-2 rounded-full border border-line px-3 text-[13px] text-muted transition-colors hover:text-fg aria-selected:border-fg aria-selected:bg-fg aria-selected:text-bg pointer-coarse:h-10",
+        "data": {
+          "tab": "network"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Display and sound",
+        "title": "",
+        "aria": null,
+        "cls": "flex h-8 flex-none items-center gap-2 rounded-full border border-line px-3 text-[13px] text-muted transition-colors hover:text-fg aria-selected:border-fg aria-selected:bg-fg aria-selected:text-bg pointer-coarse:h-10",
+        "data": {
+          "tab": "display"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Serial ports",
+        "title": "",
+        "aria": null,
+        "cls": "flex h-8 flex-none items-center gap-2 rounded-full border border-line px-3 text-[13px] text-muted transition-colors hover:text-fg aria-selected:border-fg aria-selected:bg-fg aria-selected:text-bg pointer-coarse:h-10",
+        "data": {
+          "tab": "serial"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Bluetooth",
+        "title": "",
+        "aria": null,
+        "cls": "flex h-8 flex-none items-center gap-2 rounded-full border border-line px-3 text-[13px] text-muted transition-colors hover:text-fg aria-selected:border-fg aria-selected:bg-fg aria-selected:text-bg pointer-coarse:h-10",
+        "data": {
+          "tab": "bluetooth"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "USB devices",
+        "title": "",
+        "aria": null,
+        "cls": "flex h-8 flex-none items-center gap-2 rounded-full border border-line px-3 text-[13px] text-muted transition-colors hover:text-fg aria-selected:border-fg aria-selected:bg-fg aria-selected:text-bg pointer-coarse:h-10",
+        "data": {
+          "tab": "usb"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Desktop",
+        "title": "",
+        "aria": null,
+        "cls": "flex h-8 flex-none items-center gap-2 rounded-full border border-line px-3 text-[13px] text-muted transition-colors hover:text-fg aria-selected:border-fg aria-selected:bg-fg aria-selected:text-bg pointer-coarse:h-10",
+        "data": {
+          "tab": "desktop"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Session",
+        "title": "",
+        "aria": null,
+        "cls": "flex h-8 flex-none items-center gap-2 rounded-full border border-line px-3 text-[13px] text-muted transition-colors hover:text-fg aria-selected:border-fg aria-selected:bg-fg aria-selected:text-bg pointer-coarse:h-10",
+        "data": {
+          "tab": "session"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Keyboard",
+        "title": "",
+        "aria": null,
+        "cls": "flex h-8 flex-none items-center gap-2 rounded-full border border-line px-3 text-[13px] text-muted transition-colors hover:text-fg aria-selected:border-fg aria-selected:bg-fg aria-selected:text-bg pointer-coarse:h-10",
+        "data": {
+          "tab": "keys"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "About",
+        "title": "",
+        "aria": null,
+        "cls": "flex h-8 flex-none items-center gap-2 rounded-full border border-line px-3 text-[13px] text-muted transition-colors hover:text-fg aria-selected:border-fg aria-selected:bg-fg aria-selected:text-bg pointer-coarse:h-10",
+        "data": {
+          "tab": "about"
+        },
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Export",
+        "title": "Download /data as a .kwsparse.gz file",
+        "aria": null,
+        "cls": "btn btn-sm",
+        "data": {},
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Import…",
+        "title": "Replace /data with an exported file",
+        "aria": null,
+        "cls": "btn btn-sm",
+        "data": {},
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Reset",
+        "title": "Start /data again from an empty file system",
+        "aria": null,
+        "cls": "btn btn-sm",
+        "data": {},
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Safe mode",
+        "title": "Reboot with the plain image as the root (kw.root=initramfs), to repair an overlay root",
+        "aria": null,
+        "cls": "btn btn-sm",
+        "data": {},
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Reboot and join",
+        "title": "",
+        "aria": null,
+        "cls": "btn btn-sm btn-primary",
+        "data": {},
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Preview",
+        "title": "",
+        "aria": null,
+        "cls": "btn btn-sm",
+        "data": {},
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Connect…",
+        "title": "Pick a serial device for the guest",
+        "aria": null,
+        "cls": "btn btn-sm",
+        "data": {},
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Add device…",
+        "title": "Pick a Bluetooth device for the guest",
+        "aria": null,
+        "cls": "btn btn-sm",
+        "data": {},
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Terminal",
+        "title": "bluetoothctl in a terminal (the Bluetooth app; it installs BlueZ the first time)",
+        "aria": null,
+        "cls": "btn btn-sm",
+        "data": {},
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "Connect…",
+        "title": "Pick a USB device for the guest",
+        "aria": null,
+        "cls": "btn btn-sm",
+        "data": {},
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "",
+        "title": "Random photo, a new one each load",
+        "aria": "Random photo, a new one each load",
+        "cls": "relative aspect-[16/10] overflow-hidden rounded-md border border-line bg-surface transition-[border-color,box-shadow] outline-none hover:border-(--line-hover) focus-visible:ring-2 focus-visible:ring-accent aria-pressed:border-fg aria-pressed:ring-2 aria-pressed:ring-fg/70",
+        "data": {},
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "",
+        "title": "Default",
+        "aria": "Default",
+        "cls": "relative aspect-[16/10] overflow-hidden rounded-md border border-line bg-surface transition-[border-color,box-shadow] outline-none hover:border-(--line-hover) focus-visible:ring-2 focus-visible:ring-accent aria-pressed:border-fg aria-pressed:ring-2 aria-pressed:ring-fg/70",
+        "data": {},
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "",
+        "title": "Graphite",
+        "aria": "Graphite",
+        "cls": "relative aspect-[16/10] overflow-hidden rounded-md border border-line bg-surface transition-[border-color,box-shadow] outline-none hover:border-(--line-hover) focus-visible:ring-2 focus-visible:ring-accent aria-pressed:border-fg aria-pressed:ring-2 aria-pressed:ring-fg/70",
+        "data": {},
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      {
+        "text": "",
+        "title": "Midnight",
+        "aria": "Midnight",
+        "cls": "relative aspect-[16/10] overflow-hidden rounded-md border border-line bg-surface transition-[border-color,box-shadow] outline-none hover:border-(--line-hover) focus-visible:ring-2 focus-visible:ring-accent aria-pressed:border-fg aria-pressed:ring-2 aria-pressed:ring-fg/70",
+        "data": {},
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      }
+    ],
+    "winIds": [
+      "win-terminal-1"
+    ],
+    "links": [
+      {
+        "text": "Jordan McQueen",
+        "href": "https://unsplash.com/photos/93g2k8D1Mi8"
+      },
+      {
+        "text": "Jordan McQueen",
+        "href": "https://unsplash.com/photos/93g2k8D1Mi8"
+      },
+      {
+        "text": "Lorem Picsum",
+        "href": "https://picsum.photos/"
+      },
+      {
+        "text": "github.com/pithings/unkernel",
+        "href": "https://github.com/pithings/unkernel"
+      },
+      {
+        "text": "v0.3.0-261129-61519ce",
+        "href": "https://github.com/pithings/unkernel/releases/tag/v0.3.0-261129-61519ce"
+      },
+      {
+        "text": "6f3b27b",
+        "href": "https://github.com/pithings/unkernel/commit/6f3b27b94da3ed3b5012df40a06403394717762c"
+      },
+      {
+        "text": "Linux",
+        "href": "https://kernel.org/"
+      },
+      {
+        "text": "linux-wasm",
+        "href": "https://github.com/joelseverin/linux-wasm"
+      },
+      {
+        "text": "virglrenderer",
+        "href": "https://gitlab.freedesktop.org/virgl/virglrenderer"
+      },
+      {
+        "text": "Mesa",
+        "href": "https://mesa3d.org/"
+      },
+      {
+        "text": "Emscripten",
+        "href": "https://emscripten.org/"
+      },
+      {
+        "text": "wland",
+        "href": "https://github.com/pithings/wland"
+      },
+      {
+        "text": "wterm",
+        "href": "https://wterm.dev/"
+      },
+      {
+        "text": "Alpine",
+        "href": "https://alpinelinux.org/"
+      },
+      {
+        "text": "Debian",
+        "href": "https://www.debian.org/"
+      },
+      {
+        "text": "Pooya Parsa",
+        "href": "https://x.com/_pi0_"
+      },
+      {
+        "text": "pi0",
+        "href": "https://github.com/pi0"
+      },
+      {
+        "text": "full credits",
+        "href": "https://github.com/pithings/unkernel#-credits"
+      },
+      {
+        "text": "licenses",
+        "href": "https://unkernel.dev/licenses.md"
+      },
+      {
+        "text": "Vercel",
+        "href": "https://vercel.com/open-source-program"
+      }
+    ]
+  },
+  "logs": [
+    "[console:log] [host] gl: WebGL2 is there (probed in 364.2 ms); the renderer loads on the guest's first GL use",
+    "[console:log] [camera] H.264 offered (constrained baseline prefer-hardware, main prefer-hardware, high prefer-hardware, constrained baseline no-preference, main no-preference, high no-preference at 640x480)",
+    "[console:log] [host] data disk: created from the template (547 blocks) in OPFS kwdisk/kwdata-v1",
+    "[console:log] [host] vk: WebGPU renderer, loaded on the guest's first Vulkan instance, on vsock port 1018",
+    "[console:log] [host] va: WebCodecs VideoDecoder, asked on the guest's first VA-API connection, on vsock port 1024; zero-copy output through virtio-gpu",
+    "[console:log] [host] gl: virglrenderer (wasm), loaded on the guest's first GL use; virtio-gpu 3D, on vsock port 1019"
+  ]
+}
