@@ -1,0 +1,25 @@
+{
+  "url": "https://nonkernal.netlify.app/",
+  "results": {
+    "terminalEcho": true,
+    "appsGrid": true,
+    "settingsWindow": true,
+    "settingsDesktopTab": true,
+    "docsWindow": true,
+    "docsClosed": true,
+    "maximize": true,
+    "restore": true,
+    "controlCenter": true,
+    "terminalTabButton": true,
+    "windowCountAfterTab": 1
+  },
+  "logs": [
+    "state after-echo: win-terminal-1",
+    "state apps: win-terminal-1",
+    "state apps-escape: win-terminal-1",
+    "state settings: win-terminal-1,win-app-settings",
+    "state settings-closed: win-terminal-1",
+    "state docs-closed: win-terminal-1",
+    "before maximize: windows=win-terminal-1"
+  ]
+}

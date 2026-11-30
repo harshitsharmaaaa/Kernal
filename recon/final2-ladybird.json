@@ -1,0 +1,14 @@
+{
+  "url": "http://localhost:8082/",
+  "logs": [
+    "[console:log] [unkernel] guest Vulkan: WebGPU adapter intel gen-11; loaded in 991 ms on the guest's first Vulkan instance, 480.46 s after the page opened"
+  ],
+  "state": {
+    "dialogs": [],
+    "windows": [
+      "win-terminal-1",
+      "win-wl-c1s34"
+    ],
+    "bodyTail": "                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \n                                                                                                                           \nAnna Popović\n2\nLadybird\nWelcome - Ladybird Alpha\nRunning"
+  }
+}

@@ -244,7 +244,12 @@ export const DEFAULT_DISTRO = DISTROS_OFFERED.find((d) => d.name === "debian")?.
  * apt sources. ?routes=0 turns them off.
  */
 export const DEFAULT_ROUTES: Readonly<Record<string, string>> = Object.freeze({
-	"deb.debian.org": "https://mirror.unkernel.dev/deb",
+	// Same-origin proxy paths, not the mirror's absolute URL: mirror.unkernel.dev
+	// only allows an Origin header from unkernel.dev (and localhost), so a page
+	// on another domain fails CORS preflight for apt's conditional requests
+	// (If-Modified-Since / If-None-Match) and for uncached mirror paths. The
+	// dev server and the deployed host proxy these paths to the apt upstreams.
+	"deb.debian.org": "/deb",
 	// The mirror's other paths, under its own name: /github/OWNER/REPO/releases/download/TAG/ASSET
 	// (llama.cpp's and Ollama's) and /ollama/v2/library/NAME/{manifests/TAG,blobs/sha256:HEX}
 	// (Ollama's registry), which the llama.cpp and Ollama apps' scripts ask first (apps/agents), and
@@ -252,9 +257,9 @@ export const DEFAULT_ROUTES: Readonly<Record<string, string>> = Object.freeze({
 	// first where the name resolves to a routed address (guest/base/rootfs/usr/lib/kw/shim).
 	// And /ppa/OWNER/PPA/ubuntu and /ports/ubuntu-ports (Launchpad's and ports.ubuntu.com's dists
 	// and pool, arm64 and all), which VLC's script asks first likewise (apps/media/vlc.ts).
-	"mirror.unkernel.dev": "https://mirror.unkernel.dev",
+	"mirror.unkernel.dev": "/mirror",
 	// Ladybird's apt repository (apps/browsers/ladybird.ts), as Debian's.
-	"apt.ladybird.org": "https://mirror.unkernel.dev/ladybird",
+	"apt.ladybird.org": "/ladybird",
 });
 
 /** The project's source, linked from About and the boot notes. */

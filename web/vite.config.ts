@@ -59,6 +59,7 @@ import { createReadStream, existsSync, readFileSync, rmSync, writeFileSync } fro
 import { createRequire } from "node:module";
 import { copyFile, mkdir, readFile, rm, stat, utimes, writeFile } from "node:fs/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { Readable } from "node:stream";
 import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
@@ -193,6 +194,14 @@ export default defineConfig({
 	// The SDK's worker mode (?worker=1): js/web/worker.ts starts a module worker.
 	worker: { format: "es" },
 	plugins: [
+		{
+			// Before Nitro's catch-all dev handler: proxy the guest's apt routes
+			// to the mirror on the page's own origin (config.ts DEFAULT_ROUTES).
+			name: "unkernel:apt-proxy",
+			configureServer(server) {
+				server.middlewares.use(aptProxy);
+			},
+		},
 		{
 			// The kernel and the images first: picked (and fetched) before the
 			// build resolves them, and __KW_BUILD__ reads the base's banner.
@@ -440,6 +449,39 @@ async function vercelImmutable(file: string): Promise<void> {
 	});
 	await writeFile(file, `${JSON.stringify(config, null, 2)}\n`);
 	console.log(`[kernel] ${path.relative(process.cwd(), file)}: /distros/ files immutable (hit phase)`);
+}
+
+/**
+ * The dev server's proxy for the guest's same-origin apt routes. Nitro's dev
+ * handler answers every page with index.html, so this must run before it.
+ * /deb and /ladybird go to the real apt repositories; /mirror keeps the
+ * mirror's bare root. The Origin header keeps the mirror's allowlist happy.
+ */
+function aptProxy(req: IncomingMessage, res: ServerResponse, next: () => void): void {
+	const url = (req.url ?? "").split("?")[0] ?? "";
+	const m = /^\/(deb|ladybird|mirror)(\/.*)?$/.exec(url);
+	if (!m) return next();
+	const [, prefix, rest = ""] = m;
+	const upstream = prefix === "deb" ? "https://deb.debian.org"
+		: prefix === "ladybird" ? "https://apt.ladybird.org"
+		: "https://mirror.unkernel.dev";
+	const target = upstream + rest;
+	const headers: Record<string, string> = { origin: "https://unkernel.dev" };
+	for (const h of ["range", "if-range", "if-modified-since", "if-none-match"]) {
+		const v = req.headers[h];
+		if (typeof v === "string") headers[h] = v;
+	}
+	void fetch(target, { method: req.method, headers })
+		.then(async (r) => {
+			res.statusCode = r.status;
+			for (const h of ["content-type", "content-length", "content-range", "etag", "last-modified", "accept-ranges", "cache-control"]) {
+				const v = r.headers.get(h);
+				if (v !== null) res.setHeader(h, v);
+			}
+			if (!r.body || req.method === "HEAD") return void res.end();
+			Readable.fromWeb(r.body as any).pipe(res);
+		})
+		.catch(next);
 }
 
 /**
