@@ -41,6 +41,8 @@ real upstream repositories server-side so no browser CORS check is involved:
 
 `/mirror` sends `Origin: https://unkernel.dev` to satisfy the mirror's
 allowlist. Wisp settings are unchanged; apt only uses the routed hosts.
+The dev middleware buffers each upstream response instead of piping a stream,
+so an aborted upstream response cannot emit an unhandled error and crash Vite.
 
 ## Validation
 

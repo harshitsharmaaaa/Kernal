@@ -59,7 +59,6 @@ import { createReadStream, existsSync, readFileSync, rmSync, writeFileSync } fro
 import { createRequire } from "node:module";
 import { copyFile, mkdir, readFile, rm, stat, utimes, writeFile } from "node:fs/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { Readable } from "node:stream";
 import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
@@ -471,17 +470,29 @@ function aptProxy(req: IncomingMessage, res: ServerResponse, next: () => void): 
 		const v = req.headers[h];
 		if (typeof v === "string") headers[h] = v;
 	}
-	void fetch(target, { method: req.method, headers })
-		.then(async (r) => {
+	void (async () => {
+		try {
+			const r = await fetch(target, { method: req.method, headers });
 			res.statusCode = r.status;
-			for (const h of ["content-type", "content-length", "content-range", "etag", "last-modified", "accept-ranges", "cache-control"]) {
+			for (const h of ["content-type", "content-range", "etag", "last-modified", "accept-ranges", "cache-control"]) {
 				const v = r.headers.get(h);
 				if (v !== null) res.setHeader(h, v);
 			}
-			if (!r.body || req.method === "HEAD") return void res.end();
-			Readable.fromWeb(r.body as any).pipe(res);
-		})
-		.catch(next);
+			// Buffer the body: piping an undici stream that aborts mid-body
+			// emits an unhandled 'error' and takes down the whole dev server.
+			if (req.method === "HEAD") {
+				const len = r.headers.get("content-length");
+				if (len !== null) res.setHeader("content-length", len);
+				return void res.end();
+			}
+			const body = Buffer.from(await r.arrayBuffer());
+			res.setHeader("content-length", String(body.length));
+			res.end(body);
+		} catch (e) {
+			if (res.headersSent || res.writableEnded) res.destroy();
+			else next(e);
+		}
+	})();
 }
 
 /**
