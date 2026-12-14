@@ -149,7 +149,12 @@ deploying the page needs no kernel toolchain.
   (`KW_MIRROR=<url>` another base), because GitHub serves release assets
   without CORS and the mirror with: Range, one ETag on 200 and 206,
   immutable, for the origins it knows (unkernel.dev, localhost, LAN
-  addresses, `*.vercel.app`). The kernels and the Vulkan translator are
+  addresses, `*.vercel.app`). `KW_MIRROR` may be a path (`/release`): the
+  page resolves it against its own origin, for a same-origin proxy to the
+  release on an origin the mirror refuses (the Netlify deployment:
+  `netlify.toml` pins `KW_MIRROR=/release` and the ABI-matching release,
+  `public/_redirects` proxies `/release/*` to GitHub, `public/_headers`
+  corrects `virgl.mjs`'s Content-Type there). The kernels and the Vulkan translator are
   their `.wasm.gz` (the mirror sends files as they are; the SDK gunzips a
   body that starts with gzip's magic, `js/core/load.ts`), the GL renderer
   and the images as they are, and nothing goes into the output;

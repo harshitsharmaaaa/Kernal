@@ -254,7 +254,10 @@ export default defineConfig({
 				const dev = this.environment.mode === "dev";
 				const s = await pageSource(dev);
 				let up: string, smp: string;
-				const abs = (u: string) => `new URL(${JSON.stringify(u)})`;
+				// Against the location, so a relative KW_MIRROR (/release: a
+				// same-origin proxy, for an origin the mirror does not know)
+				// resolves; an absolute mirror URL ignores the base.
+				const abs = (u: string) => `new URL(${JSON.stringify(u)}, globalThis.location.href)`;
 				if (s.remote) {
 					up = abs(s.remote.kernel);
 					smp = s.remote.kernelSmp ? abs(s.remote.kernelSmp) : "null";
@@ -455,14 +458,18 @@ async function vercelImmutable(file: string): Promise<void> {
  * handler answers every page with index.html, so this must run before it.
  * /deb and /ladybird go to the real apt repositories; /mirror keeps the
  * mirror's bare root. The Origin header keeps the mirror's allowlist happy.
+ * /release is a relative KW_MIRROR: the pinned release's files from GitHub
+ * (public/_redirects does the same on Netlify), for an origin the mirror
+ * refuses with 403.
  */
 function aptProxy(req: IncomingMessage, res: ServerResponse, next: () => void): void {
 	const url = (req.url ?? "").split("?")[0] ?? "";
-	const m = /^\/(deb|ladybird|mirror)(\/.*)?$/.exec(url);
+	const m = /^\/(deb|ladybird|mirror|release)(\/.*)?$/.exec(url);
 	if (!m) return next();
 	const [, prefix, rest = ""] = m;
 	const upstream = prefix === "deb" ? "https://deb.debian.org"
 		: prefix === "ladybird" ? "https://apt.ladybird.org"
+		: prefix === "release" ? "https://github.com/pithings/unkernel/releases/download"
 		: "https://mirror.unkernel.dev";
 	const target = upstream + rest;
 	const headers: Record<string, string> = { origin: "https://unkernel.dev" };
@@ -478,6 +485,9 @@ function aptProxy(req: IncomingMessage, res: ServerResponse, next: () => void): 
 				const v = r.headers.get(h);
 				if (v !== null) res.setHeader(h, v);
 			}
+			// GitHub serves virgl.mjs as application/octet-stream; imported as a
+			// module it must be JavaScript (the mirror sends it as such).
+			if (url.endsWith("/virgl.mjs")) res.setHeader("content-type", "text/javascript; charset=utf-8");
 			// Buffer the body: piping an undici stream that aborts mid-body
 			// emits an unhandled 'error' and takes down the whole dev server.
 			if (req.method === "HEAD") {
@@ -490,7 +500,9 @@ function aptProxy(req: IncomingMessage, res: ServerResponse, next: () => void): 
 			res.end(body);
 		} catch (e) {
 			if (res.headersSent || res.writableEnded) res.destroy();
-			else next(e);
+			// Connect's next(err) reaches the dev server's error handler; its
+			// types here take no argument.
+			else (next as (err?: unknown) => void)(e);
 		}
 	})();
 }

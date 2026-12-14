@@ -5,4 +5,14 @@
 # CORS preflights from origins other than unkernel.dev and breaks apt.
 /deb/*        https://deb.debian.org/:splat          200
 /ladybird/*   https://apt.ladybird.org/:splat        200
+# The mirror's GitHub paths from GitHub itself: the mirror answers 403
+# "Origin not allowed" to this site's origin (it knows unkernel.dev,
+# localhost, LAN addresses and *.vercel.app), Netlify's proxy included.
+/mirror/github/*   https://github.com/:splat   200
 /mirror/*     https://mirror.unkernel.dev/:splat     200
+# The page's kernel, GL/Vulkan files and distro images, when built with
+# KW_MIRROR=/release (netlify.toml): the pinned release's assets from
+# GitHub, same-origin, so neither the mirror's allowlist nor CORS/COEP
+# stands between the page and its kernel. Range requests pass through
+# (the distro images are read by range; see js/core/block.ts HttpBase).
+/release/*    https://github.com/pithings/unkernel/releases/download/:splat    200

@@ -32,7 +32,10 @@
 // the SDK), the GL renderer and the images as they are (the images read
 // with Range requests). Nothing is copied into the output. The mirror
 // answers only the origins it knows (unkernel.dev, localhost, LAN
-// addresses, *.vercel.app). page.json must say this checkout's ABI, or the
+// addresses, *.vercel.app). KW_MIRROR may be a path (/release): the page
+// resolves it against its own origin, for a same-origin proxy to the
+// release (the Netlify deployment's _redirects; a deployment on an origin
+// the mirror refuses). page.json must say this checkout's ABI, or the
 // build fails.
 //
 // For a local build (1 and 2):

@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
+# Netlify build environment for this deployment (mirrored in web/netlify.toml
+# for a base-directory build; Netlify reads the one in its base directory).
+#
+# KW_KERNEL_RELEASE pins the release this checkout boots: ABI 4
+# (include/kw_emu.h). The newest upstream release at the time of writing is
+# ABI 7 and the build refuses it (web/scripts/kernel.ts); without the pin a
+# fresh deploy fails, with it the page runs the last matching release.
+# Cut a matching release (or move this checkout to a newer one) before
+# unpinning.
+#
+# KW_MIRROR=/release serves the release's files (kernels, distro images,
+# GL/Vulkan files) from this origin: public/_redirects proxies /release/*
+# to the GitHub release, because mirror.unkernel.dev answers 403 to any
+# origin it does not know (unkernel.dev, localhost, LAN, *.vercel.app) --
+# which is every Netlify origin, this one included.
+[build.environment]
+  KW_KERNEL_RELEASE = "v0.3.0-261130-3ef745b"
+  KW_MIRROR = "/release"
