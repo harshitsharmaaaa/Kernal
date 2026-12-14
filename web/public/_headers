@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 # GitHub serves virgl.mjs as application/octet-stream; imported as a module
 # (the guest GL renderer, js/core/gl.ts) it must be JavaScript. The mirror
-# sends it as such; the /release proxy to GitHub needs the correction here.
+# sends it as such; server/release.ts makes the same correction.
 # Nitro also generates _headers from its route rules (vite.config.ts): both
 # sets apply on Netlify.
 /release/*/virgl.mjs

@@ -376,6 +376,12 @@ export default defineConfig({
 				// The images on the Node server (the dev server answers them in
 				// serveDistros() before Nitro sees them; Vercel's CDN serves them).
 				{ route: "/distros/**", handler: "./server/distros.ts" },
+				// A relative KW_MIRROR (/release) and the guest's mirror-routed
+				// GitHub downloads: release files fetched server-side from
+				// GitHub (server/release.ts; the mirror refuses unknown
+				// origins and GitHub sends no CORS).
+				{ route: "/release/**", handler: "./server/release.ts" },
+				{ route: "/mirror/github/**", handler: "./server/release.ts" },
 			],
 			hooks: {
 				compiled(n) { output = { dir: n.options.output.dir, publicDir: n.options.output.publicDir, preset: n.options.preset }; },
@@ -398,6 +404,7 @@ export default defineConfig({
 				// the hit-phase route unkernel:distro-images adds (a found file only,
 				// so a 404 is never cached for a year).
 				"/distros/**": { headers: { "cross-origin-resource-policy": "same-origin" } },
+				"/release/**": { headers: { "cross-origin-resource-policy": "same-origin" } },
 			},
 		}),
 		{
@@ -459,7 +466,7 @@ async function vercelImmutable(file: string): Promise<void> {
  * /deb and /ladybird go to the real apt repositories; /mirror keeps the
  * mirror's bare root. The Origin header keeps the mirror's allowlist happy.
  * /release is a relative KW_MIRROR: the pinned release's files from GitHub
- * (public/_redirects does the same on Netlify), for an origin the mirror
+ * (server/release.ts does the same in a build), for an origin the mirror
  * refuses with 403.
  */
 function aptProxy(req: IncomingMessage, res: ServerResponse, next: () => void): void {

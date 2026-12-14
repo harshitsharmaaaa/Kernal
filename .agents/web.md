@@ -153,8 +153,10 @@ deploying the page needs no kernel toolchain.
   page resolves it against its own origin, for a same-origin proxy to the
   release on an origin the mirror refuses (the Netlify deployment:
   `netlify.toml` pins `KW_MIRROR=/release` and the ABI-matching release,
-  `public/_redirects` proxies `/release/*` to GitHub, `public/_headers`
-  corrects `virgl.mjs`'s Content-Type there). The kernels and the Vulkan translator are
+  `web/server/release.ts` fetches the release's files from GitHub
+  server-side -- a redirect proxy passes GitHub's 302 to a CORS-less signed
+  URL through, and the browser cannot read that -- and corrects
+  `virgl.mjs`'s Content-Type). The kernels and the Vulkan translator are
   their `.wasm.gz` (the mirror sends files as they are; the SDK gunzips a
   body that starts with gzip's magic, `js/core/load.ts`), the GL renderer
   and the images as they are, and nothing goes into the output;

@@ -11,8 +11,8 @@
 # unpinning.
 #
 # KW_MIRROR=/release serves the release's files (kernels, distro images,
-# GL/Vulkan files) from this origin: public/_redirects proxies /release/*
-# to the GitHub release, because mirror.unkernel.dev answers 403 to any
+# GL/Vulkan files) from this origin: web/server/release.ts fetches them
+# from the GitHub release server-side, because mirror.unkernel.dev answers 403 to any
 # origin it does not know (unkernel.dev, localhost, LAN, *.vercel.app) --
 # which is every Netlify origin, this one included.
 [build.environment]
